@@ -1,0 +1,256 @@
+/* Токены: Onest 300/400; ночной синий #0C1424, золото #C9A45C, песок #EAE0CC; одна кривая; таблетки 999px, фото 0 */
+@font-face { font-family: "Onest"; font-weight: 300; src: url(assets/fonts/onest-cyrillic-300.woff2) format("woff2"); unicode-range: U+0400-04FF; font-display: swap; }
+@font-face { font-family: "Onest"; font-weight: 300; src: url(assets/fonts/onest-latin-300.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20BD; font-display: swap; }
+@font-face { font-family: "Onest"; font-weight: 400; src: url(assets/fonts/onest-cyrillic-400.woff2) format("woff2"); unicode-range: U+0400-04FF; font-display: swap; }
+@font-face { font-family: "Onest"; font-weight: 400; src: url(assets/fonts/onest-latin-400.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F, U+20BD; font-display: swap; }
+/* Иероглифы — только декор */
+@font-face { font-family: "Hiero"; src: url(assets/fonts/noto-egyptian-hieroglyphs-400.woff2) format("woff2"); font-display: block; }
+
+:root {
+  --night: #0C1424;
+  --night-2: #111C30;
+  --gold: #C9A45C;
+  --sand: #EAE0CC;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --pad: clamp(20px, 3.9vw, 56px);
+  /* отступы привязаны и к ширине, и к высоте экрана, чтобы блок влезал в один экран */
+  --s1: 8px; --s2: 16px; --s3: min(24px, 2.6vh); --s4: min(40px, 4.2vh); --s5: min(64px, 6.4vh);
+  --s6: min(104px, 9vh); --top-gap: max(96px, 11vh);
+  --foot-h: 64px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--night); color: var(--sand); font: 400 16px/1.6 "Onest", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+h1, h2, h3 { font-weight: 300; text-wrap: balance; hyphens: none; }
+h1 { font-size: clamp(2.6rem, min(6.4vw, 11vh), 6.4rem); line-height: .92; letter-spacing: -.04em; }
+h2 { font-size: clamp(2.2rem, min(4.6vw, 8.4vh), 4.6rem); line-height: .95; letter-spacing: -.035em; }
+h3 { font-size: clamp(24px, min(2.3vw, 3.8vh), 32px); line-height: 1.05; letter-spacing: -.02em; }
+h1 span, h2 span { color: var(--gold); }
+p { font-size: clamp(15px, min(1.15vw, 2vh), 18px); line-height: 1.6; max-width: 46ch; text-wrap: pretty; }
+.label { font-size: 12px; line-height: 1.8; text-transform: uppercase; letter-spacing: .18em; color: var(--gold); }
+.note { font-size: 13px; line-height: 1.4; opacity: .6; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: var(--s4); }
+
+/* Кнопки: золотая таблетка и прозрачная с тонкой линией; слои рассинхронизированы */
+.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; border-radius: 999px; border: 0; font: inherit; font-size: 15px; cursor: pointer; transition: transform 620ms var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn__fill { position: absolute; inset: 0; border-radius: inherit; transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease); }
+.btn:hover .btn__fill { transform: scaleX(1); }
+.btn__label { position: relative; z-index: 2; white-space: nowrap; transition: color 320ms var(--ease); }
+.btn--solid { background: var(--gold); color: var(--night); }
+.btn--solid .btn__fill { background: var(--sand); }
+.btn--line { background: transparent; color: var(--sand); box-shadow: inset 0 0 0 1px rgba(234, 224, 204, .45); }
+.btn--line .btn__fill { background: var(--sand); }
+.btn--line:hover .btn__label { color: var(--night); }
+.link { display: inline-block; padding: 10px 0; border-bottom: 1px solid rgba(234, 224, 204, .3); transition: border-color 320ms var(--ease), color 320ms var(--ease); }
+.link:hover { border-color: var(--gold); color: var(--gold); }
+
+/* Логотип: закреплён на всех блоках, по клику — наверх. Ниже первого экрана получает тёмную подложку */
+.logo { position: fixed; z-index: 30; top: 28px; left: calc(var(--pad) - 14px); display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 20px 6px 14px; border-radius: 999px; font-size: 21px; letter-spacing: -.01em; color: var(--sand); transition: background 600ms var(--ease), backdrop-filter 600ms var(--ease), transform 620ms var(--ease); }
+.logo__eye { font-family: "Hiero"; font-size: 30px; color: var(--gold); line-height: 1; transition: transform 700ms var(--ease); }
+.logo:hover .logo__eye { transform: translateY(-3px); }
+.logo.is-chip { background: rgba(12, 20, 36, .74); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+
+/* Колонки иероглифов */
+.glyph-col { position: absolute; top: 0; bottom: 0; width: 1.6em; font-family: "Hiero"; font-size: 40px; line-height: 1.35; color: var(--gold); overflow: hidden; pointer-events: none; user-select: none; text-align: center; word-break: break-all; }
+.glyph-col--1 { right: 40px; opacity: .2; }
+.glyph-col--2 { right: 124px; opacity: .08; }
+.glyph-col--3 { right: 40px; opacity: .14; }
+
+/* Первый экран: схема C, 60/40 */
+.hero { display: grid; grid-template-columns: 60fr 40fr; height: 100svh; min-height: 560px; }
+.hero__left { position: relative; display: flex; flex-direction: column; padding: 36px var(--pad) clamp(32px, 7vh, 64px); overflow: hidden; }
+.top { position: relative; z-index: 2; display: flex; justify-content: flex-end; align-items: center; min-height: 48px; padding-right: 180px; }
+.nav { display: flex; gap: clamp(18px, 2.2vw, 32px); font-size: 14px; --d: 420ms; }
+.nav a { position: relative; padding: 12px 0; opacity: .8; transition: opacity 320ms var(--ease); }
+.nav a:hover { opacity: 1; }
+.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: right; transition: transform 520ms var(--ease); }
+.nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+.hero__content { position: relative; z-index: 2; margin-top: auto; }
+.hero h1 { --d: 900ms; }
+.hero__lead { margin-top: var(--s4); max-width: 42ch; opacity: .72; --d: 1040ms; }
+.hero .row { --d: 1200ms; }
+.hero__media { overflow: hidden; }
+.hero__media img { object-position: 40% 50%; }
+
+/* Лазер: фото во всю высоту слева */
+.laser { display: grid; grid-template-columns: 42fr 58fr; background: var(--sand); color: var(--night); }
+.laser__media { overflow: hidden; }
+.laser__text { padding: var(--top-gap) var(--pad) var(--s5); display: flex; flex-direction: column; justify-content: flex-end; }
+.laser h2 span { color: #8A6A2E; }
+.laser__text > p { margin-top: var(--s3); opacity: .75; }
+.list { margin-top: var(--s5); border-top: 1px solid rgba(12, 20, 36, .2); }
+.list li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: var(--s3); padding: min(20px, 2.1vh) 0; border-bottom: 1px solid rgba(12, 20, 36, .2); }
+.list__name { font-size: clamp(18px, min(1.7vw, 2.8vh), 24px); line-height: 1.15; letter-spacing: -.015em; }
+.list__sum { font-size: clamp(16px, min(1.4vw, 2.4vh), 20px); white-space: nowrap; }
+.laser .btn--solid { background: var(--night); color: var(--sand); }
+.laser .btn--solid .btn__fill { background: #26324a; }
+
+/* Услуги: стена с иероглифами, золото проступает под курсором (единственная сигнатура) */
+.services { position: relative; overflow: hidden; padding: var(--top-gap) var(--pad) var(--s5); background: var(--night); display: flex; flex-direction: column; justify-content: flex-end; }
+.services__wall { position: absolute; inset: -20px; font-family: "Hiero"; font-size: 46px; line-height: 1.4; letter-spacing: .3em; word-break: break-all; pointer-events: none; user-select: none; }
+.services__wall--base { color: var(--sand); opacity: .04; }
+.services__wall--lit { color: var(--gold); opacity: .85; --x: -999px; --y: -999px;
+  -webkit-mask-image: radial-gradient(circle 240px at var(--x) var(--y), #000 0%, transparent 72%);
+          mask-image: radial-gradient(circle 240px at var(--x) var(--y), #000 0%, transparent 72%); }
+.services__inner { position: relative; z-index: 2; }
+.services__head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s4); }
+.services__head p { max-width: 38ch; opacity: .7; }
+.services__list { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s5); border-top: 0; }
+.services__list li { grid-template-columns: 40px 1fr auto; border-color: rgba(234, 224, 204, .2); padding: min(24px, 2.4vh) 0; }
+.services__list li:nth-child(-n+2) { border-top: 1px solid rgba(234, 224, 204, .2); }
+.list__n { font-size: 13px; opacity: .5; }
+.services .list__name { font-size: clamp(20px, min(2vw, 3.4vh), 28px); }
+.list__name small { display: block; margin-top: 6px; font-size: 14px; line-height: 1.45; letter-spacing: 0; opacity: .6; }
+.services .list__sum { color: var(--gold); }
+
+/* О клубе: текст слева на ночном, фото ресепшена справа */
+.about { display: grid; grid-template-columns: 58fr 42fr; background: var(--night-2); }
+.about__text { position: relative; overflow: hidden; padding: var(--top-gap) var(--pad) var(--s5); display: flex; flex-direction: column; justify-content: flex-end; }
+.about__text > :not(.glyph-col) { position: relative; z-index: 2; }
+.about__text > p { margin-top: var(--s4); opacity: .75; max-width: 44ch; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 200px)); gap: var(--s4); margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid rgba(234, 224, 204, .2); }
+.facts b { display: block; font-weight: 300; font-size: clamp(48px, min(5vw, 9vh), 80px); line-height: .9; letter-spacing: -.04em; color: var(--gold); }
+.facts span { display: block; margin-top: var(--s2); font-size: 14px; line-height: 1.45; opacity: .7; max-width: 18ch; }
+.about__media { overflow: hidden; }
+.about__media img { object-position: 62% 50%; filter: saturate(.8) brightness(.9); }
+
+/* Отзывы */
+.reviews { padding: var(--top-gap) var(--pad) var(--s5); display: grid; grid-template-columns: 5fr 7fr; align-content: end; gap: var(--s5) var(--s6); background: var(--night); }
+.reviews__list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s4); }
+.reviews blockquote p { font-size: clamp(18px, min(1.6vw, 2.8vh), 24px); line-height: 1.35; letter-spacing: -.01em; font-weight: 300; max-width: 30ch; }
+.reviews cite { display: block; margin-top: var(--s2); font-style: normal; font-size: 13px; opacity: .55; }
+.reviews__src { grid-column: 2; font-size: 13px; opacity: .45; }
+
+/* Контакты + подвал в одном последнем экране */
+.contacts { padding: var(--top-gap) var(--pad) var(--s4); display: flex; flex-direction: column; justify-content: flex-end; background: var(--night-2); }
+.contacts__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid rgba(234, 224, 204, .2); }
+.addr h3 { margin-top: var(--s1); }
+.addr p { margin-top: var(--s2); opacity: .7; max-width: 36ch; }
+.addr__tel { display: block; margin-top: var(--s3); font-size: clamp(19px, min(1.8vw, 3vh), 26px); font-weight: 300; letter-spacing: -.01em; }
+.addr .link { margin-top: 4px; font-size: 15px; }
+.contacts__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s4); margin-top: var(--s5); flex-wrap: wrap; }
+.contacts__links { display: flex; gap: var(--s4); font-size: 16px; }
+.contacts__links a { display: inline-block; padding: 10px 0; border-bottom: 1px solid rgba(234, 224, 204, .3); transition: border-color 320ms var(--ease); }
+.contacts__links a:hover { border-color: var(--gold); }
+
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px var(--s4); min-height: var(--foot-h); padding: 12px var(--pad); background: var(--night-2); border-top: 1px solid rgba(234, 224, 204, .15); font-size: 13px; }
+.foot > * { opacity: .7; }
+.foot a { text-decoration: underline; text-underline-offset: 3px; }
+
+.cookie { position: fixed; z-index: 40; right: var(--pad); bottom: 20px; max-width: 560px; display: flex; align-items: center; gap: var(--s3); padding: 14px 14px 14px 24px; border-radius: 28px; background: var(--sand); color: var(--night); box-shadow: 0 20px 60px rgba(0, 0, 0, .35); }
+.cookie[hidden] { display: none; }
+.cookie p { font-size: 13px; }
+.cookie a { text-decoration: underline; }
+.cookie .btn { min-height: 48px; padding: 0 24px; background: var(--night); color: var(--sand); }
+.cookie .btn__fill { background: #26324a; }
+
+/* Появление: по очереди, с размытием */
+.rise { opacity: 0; transform: translateY(28px); filter: blur(14px); }
+.rise.is-in { opacity: 1; transform: none; filter: blur(0); transition: opacity 900ms var(--ease) var(--d, 0ms), transform 900ms var(--ease) var(--d, 0ms), filter 900ms var(--ease) var(--d, 0ms); }
+
+/* Десктоп: каждый блок ровно в экран, прокрутка мягко доводит до начала блока */
+@media (min-width: 901px) and (min-height: 600px) {
+  html { scroll-snap-type: y proximity; }
+  .hero, .laser, .services, .about, .reviews { height: 100svh; scroll-snap-align: start; }
+  .contacts { height: calc(100svh - var(--foot-h)); scroll-snap-align: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { opacity: 1; transform: none; filter: none; }
+  * { transition-duration: 0ms !important; transition-delay: 0ms !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* Планшет и телефон: блоки идут естественной высотой */
+@media (max-width: 900px) {
+  :root { --top-gap: 104px; --s5: 48px; --s6: 72px; }
+  /* Логотип: полоса во всю ширину, контент уходит под неё и не перекрывается */
+  .logo, .logo.is-chip { top: 0; left: 0; right: 0; min-height: 56px; padding: 8px var(--pad); border-radius: 0; font-size: 19px; background: rgba(12, 20, 36, .9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .logo__eye { font-size: 26px; }
+  /* Первый экран: фото сверху целиком, текст и кнопки снизу, ровно в экран */
+  .hero { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; height: 100svh; min-height: 600px; }
+  .hero__media { order: -1; padding-top: 56px; }
+  .hero__media img { object-position: 50% 80%; }
+  .hero__left { padding: 24px var(--pad) 28px; }
+  .top { display: none; }
+  .glyph-col { font-size: 30px; }
+  .glyph-col--1, .glyph-col--3 { right: 12px; opacity: .14; }
+  .glyph-col--2 { display: none; }
+  .hero__content { margin-top: 0; padding-right: 44px; }
+  .hero h1 { font-size: clamp(2.1rem, 9.6vw, 3rem); }
+  .hero__lead { margin-top: var(--s2); font-size: 15px; }
+  .hero .row { margin-top: 20px; gap: 8px; flex-wrap: nowrap; }
+  .hero .btn { padding: 0 18px; font-size: 14px; }
+  .hero .note { display: none; }
+  .btn { min-height: 50px; padding: 0 22px; font-size: 15px; }
+  .laser, .about { grid-template-columns: 1fr; }
+  .laser__media { height: 70vw; }
+  .laser__text { padding-top: var(--s5); }
+  .about__media { height: 80vw; }
+  .services__head { flex-direction: column; align-items: flex-start; }
+  .services__list { grid-template-columns: 1fr; }
+  .services__list li { grid-template-columns: 1fr auto; }
+  .services__list li:nth-child(2) { border-top: 0; }
+  .list__n { display: none; }
+  .facts { grid-template-columns: repeat(3, 1fr); gap: var(--s3); }
+  .reviews { grid-template-columns: 1fr; }
+  .reviews__list { grid-template-columns: 1fr; }
+  .reviews__src { grid-column: 1; }
+  .contacts__grid { grid-template-columns: 1fr; }
+  .contacts__foot { flex-direction: column; align-items: flex-start; }
+  .cookie { left: var(--pad); flex-direction: column; align-items: flex-start; }
+}
+
+/* Телефон нормальной высоты: каждый блок тоже ровно в экран */
+@media (max-width: 900px) and (min-height: 700px) {
+  :root { --foot-h: 112px; --m-top: 80px; }
+  html { scroll-snap-type: y proximity; }
+  .laser, .services, .about, .reviews { height: 100svh; scroll-snap-align: start; overflow: hidden; }
+  .contacts { height: calc(100svh - var(--foot-h)); scroll-snap-align: start; overflow: hidden; }
+  .foot { min-height: var(--foot-h); }
+  h2 { font-size: clamp(2rem, min(9vw, 5.2vh), 2.8rem); }
+  /* фото забирает остаток высоты */
+  .laser, .about { display: flex; flex-direction: column; }
+  .laser__media, .about__media { flex: 1 1 auto; min-height: 0; height: auto; padding-top: 56px; }
+  .about__media { order: -1; }
+  .laser__text, .about__text { flex: none; padding: 24px var(--pad) 28px; }
+  .laser .list { margin-top: 20px; }
+  .list li { padding: 12px 0; }
+  .laser .row, .about__text > p { margin-top: 20px; }
+  .facts { margin-top: 20px; padding-top: 16px; }
+  .facts b { font-size: 44px; }
+  .facts span { margin-top: 8px; font-size: 13px; }
+  /* услуги: без мелких подписей */
+  /* на телефоне контент по центру экрана, а не прижат к низу */
+  .services, .contacts { justify-content: center; }
+  .services { padding: var(--m-top) var(--pad) 28px; }
+  .services__head { gap: 12px; }
+  .services__head p { font-size: 14px; }
+  .services__list { margin-top: 20px; }
+  .list__name small { display: none; }
+  .services__list li { padding: min(18px, 2vh) 0; }
+  .services .row { margin-top: 20px; }
+  /* отзывы: свайп вбок */
+  .reviews { padding: var(--m-top) var(--pad) 28px; align-content: center; gap: 28px; }
+  .reviews__list { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; }
+  .reviews blockquote p { font-size: 23px; line-height: 1.3; }
+  .reviews__list::-webkit-scrollbar { display: none; }
+  .reviews blockquote { flex: 0 0 82%; scroll-snap-align: start; padding: 24px 0; border-top: 1px solid rgba(234, 224, 204, .2); }
+  .reviews__src::after { content: " / листайте вбок"; }
+  /* контакты: плотнее */
+  .contacts { padding: var(--m-top) var(--pad) 20px; }
+  .contacts__grid { grid-template-columns: 1fr 1fr; margin-top: 20px; padding-top: 16px; gap: 20px; }
+  .addr .label { font-size: 11px; letter-spacing: .15em; }
+  .addr h3 { font-size: 20px; }
+  .addr p { margin-top: 8px; font-size: 13px; line-height: 1.5; }
+  .addr__tel { margin-top: 10px; font-size: 16px; }
+  .addr .link { margin-top: 0; font-size: 14px; }
+  .contacts__foot { margin-top: 24px; gap: 12px; }
+  .contacts .note { display: none; }
+}
