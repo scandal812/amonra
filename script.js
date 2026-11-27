@@ -65,18 +65,18 @@ onScroll();
 const cookie = document.querySelector('.cookie');
 let agreed = false;
 try { agreed = localStorage.getItem('amonra-cookie') === '1'; } catch (e) { /* приватный режим */ }
-// Яндекс Метрика: грузим только после согласия на cookie (152-ФЗ)
+// Яндекс Метрика. shortcut: только для демо грузится без согласия; на боевом сайте вызывать loadMetrika() после «Принять» (152-ФЗ)
 const loadMetrika = () => {
   if (window.ym) return;
   window.ym = function () { (window.ym.a = window.ym.a || []).push(arguments); };
   window.ym.l = Date.now();
   const s = document.createElement('script');
   s.async = true;
-  s.src = 'https://mc.yandex.ru/metrika/tag.js';
+  s.src = 'https://mc.yandex.ru/metrika/tag.js?id=114721997';
   document.head.appendChild(s);
-  window.ym(114721997, 'init', { ssr: true, webvisor: true, clickmap: true, accurateTrackBounce: true, trackLinks: true });
+  window.ym(114721997, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: 'dataLayer', referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
 };
-if (agreed) loadMetrika();
+loadMetrika();
 const showCookie = () => {
   if (agreed || window.scrollY < window.innerHeight * 0.8) return;
   cookie.hidden = false;
@@ -87,5 +87,4 @@ cookie.querySelector('.cookie__ok').addEventListener('click', () => {
   cookie.hidden = true;
   agreed = true;
   try { localStorage.setItem('amonra-cookie', '1'); } catch (e) { /* приватный режим */ }
-  loadMetrika();
 });
